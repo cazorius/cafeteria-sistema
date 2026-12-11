@@ -4,10 +4,24 @@ let categoriaActual = "Todos";
 let pedidoActivoId = null;
 
 async function cargarProductos() {
-  const res = await fetch("/api/productos");
-  productos = await res.json();
-  renderCategorias();
-  renderProductos();
+  const grid = document.getElementById("lista-productos");
+  try {
+    const res = await fetch("/api/productos");
+    const data = await res.json();
+
+    if (!res.ok || !Array.isArray(data)) {
+      throw new Error(data.error || "No se pudieron cargar los productos");
+    }
+
+    productos = data;
+    renderCategorias();
+    renderProductos();
+  } catch (err) {
+    console.error("Error cargando menú:", err);
+    if (grid) {
+      grid.innerHTML = `<p style="color:#dc2626;">Error al cargar el menú: ${err.message}</p>`;
+    }
+  }
 }
 
 function renderCategorias() {

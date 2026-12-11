@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aroma & Grano | Cafetería</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span style="font-size: 1.8rem;">☕</span>
+        <div>
+          <h1>Aroma & Grano</h1>
+          <p>Cafetería de Especialidad</p>
+        </div>
+      </div>
+      <a href="/admin.html" class="btn-link">🔒 Panel Admin</a>
+    </div>
+  </header>
+
+  <!-- Banner de seguimiento en vivo -->
+  <div id="banner-pedido" class="banner-pedido" style="display: none;">
+    <div class="banner-inner">
+      <div>
+        <strong id="banner-titulo">Pedido #1</strong>
+        <p id="banner-estado" style="font-size: 0.9rem;">Estado: Pendiente</p>
+      </div>
+      <button onclick="cerrarBanner()" style="background:none; border:none; text-decoration:underline; cursor:pointer;">
+        Cerrar aviso
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Columna Izquierda: Menú -->
+    <section>
+      <h2>Nuestro Menú</h2>
+      <p style="color:#6b5e55; font-size:0.9rem;">Elige tus productos y recíbelos recién hechos.</p>
+
+      <div id="categorias" class="categorias"></div>
+      <div id="lista-productos" class="productos-grid">
+        <p>Cargando menú...</p>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Carrito -->
+    <aside class="carrito-box">
+      <h3>🛍️ Tu Pedido</h3>
+      <div id="carrito-items" style="margin-top: 0.8rem;">
+        <p style="color:#6b5e55; font-size:0.85rem;">Tu carrito está vacío.</p>
+      </div>
+
+      <div class="total-row">
+        <span>Total</span>
+        <span id="carrito-total">$0.00</span>
+      </div>
+
+      <form id="form-pedido">
+        <div class="form-group">
+          <label for="cliente-nombre">Tu Nombre</label>
+          <input type="text" id="cliente-nombre" required placeholder="Ej. Ana Gómez" />
+        </div>
+
+        <div class="form-group">
+          <label for="tipo-entrega">Mesa o Para llevar</label>
+          <select id="tipo-entrega">
+            <option value="Mesa 1">Mesa 1</option>
+            <option value="Mesa 2">Mesa 2</option>
+            <option value="Mesa 3">Mesa 3</option>
+            <option value="Mesa 4">Mesa 4</option>
+            <option value="Para llevar">Para llevar (Barra)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btn-confirmar" class="btn-dark" disabled>
+          Confirmar Pedido
+        </button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="/cliente.js"></script>
+</body>
+</html>

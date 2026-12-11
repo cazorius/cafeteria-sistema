@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador | Aroma & Grano</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span style="font-size: 1.8rem;">☕</span>
+        <div>
+          <h1>Administración</h1>
+          <p>Aroma & Grano</p>
+        </div>
+      </div>
+      <a href="/index.html" class="btn-link">← Ver Tienda Cliente</a>
+    </div>
+  </header>
+
+  <!-- PANTALLA LOGIN -->
+  <div id="vista-login" class="login-box">
+    <h2 style="text-align:center; margin-bottom:1rem;">Acceso Administrador</h2>
+    <form id="form-login">
+      <div class="form-group">
+        <label for="admin-pass">Contraseña</label>
+        <input type="password" id="admin-pass" required placeholder="Ingresa contraseña..." />
+      </div>
+      <p id="login-error" style="color:#dc2626; font-size:0.8rem; margin-top:0.5rem;"></p>
+      <button type="submit" class="btn-dark" style="margin-top:1rem;">Entrar</button>
+    </form>
+  </div>
+
+  <!-- PANEL PRINCIPAL ADMIN -->
+  <main id="vista-panel" class="admin-container" style="display: none;">
+    <div class="tabs">
+      <button id="tab-pedidos" class="cat-btn active" onclick="cambiarTab('pedidos')">
+        📋 Pedidos en Vivo
+      </button>
+      <button id="tab-menu" class="cat-btn" onclick="cambiarTab('menu')">
+        🍽️ Gestionar Menú
+      </button>
+      <button class="cat-btn" onclick="cargarDatosAdmin()" style="margin-left:auto;">
+        🔄 Actualizar
+      </button>
+    </div>
+
+    <!-- SECCIÓN 1: PEDIDOS -->
+    <section id="sec-pedidos">
+      <div id="grid-pedidos" class="productos-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: MENÚ -->
+    <section id="sec-menu" style="display: none;">
+      <div class="container" style="margin:0; padding:0; grid-template-columns: 1fr 2fr;">
+        <!-- Formulario Agregar Producto -->
+        <div class="card" style="height: fit-content;">
+          <h3>➕ Nuevo Producto</h3>
+          <form id="form-nuevo-prod">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" id="prod-nombre" required placeholder="Ej. Mocha Blanco" />
+            </div>
+            <div class="form-group">
+              <label>Descripción</label>
+              <input type="text" id="prod-desc" required placeholder="Breve descripción..." />
+            </div>
+            <div class="form-group">
+              <label>Precio ($)</label>
+              <input type="number" step="0.01" id="prod-precio" required placeholder="4.50" />
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <select id="prod-cat">
+                <option value="Cafés">Cafés</option>
+                <option value="Fríos">Fríos</option>
+                <option value="Panadería">Panadería</option>
+                <option value="Postres">Postres</option>
+                <option value="Especiales">Especiales</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Emoji / Icono</label>
+              <input type="text" id="prod-img" value="☕" />
+            </div>
+            <button type="submit" class="btn-dark">Guardar Producto</button>
+          </form>
+        </div>
+
+        <!-- Lista de Productos Existentes -->
+        <div id="lista-admin-productos" style="display:flex; flex-direction:column; gap:0.8rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
